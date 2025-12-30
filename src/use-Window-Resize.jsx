@@ -1,0 +1,24 @@
+import { useLayoutEffect, useState } from "react"
+
+export default function useWindowResize() {
+    const [ size, setSize] = useState({
+        width: 0,
+        height: 0,
+    })
+
+    useLayoutEffect(() => {
+        function handleSize() {
+            setSize(
+                {width: window.innerWidth,
+                height: window.innerHeight}
+        )}
+
+        window.addEventListener("resize", handleSize)
+
+        return () => {
+            window.removeEventListener("resize", handleSize)
+        }
+    }, [])
+    
+    return size
+}
